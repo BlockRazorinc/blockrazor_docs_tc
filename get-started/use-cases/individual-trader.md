@@ -23,7 +23,7 @@ metaLinks:
 
 {% stepper %}
 {% step %}
-前往[https://blockrazor.io/rpc/bsc/](https://blockrazor.io/rpc/bsc/)
+前往 [BSC RPC](https://blockrazor.io/rpc/bsc/) 或者 [Ethereum RPC](http://blockrazor.io/rpc/ethereum)
 {% endstep %}
 
 {% step %}
