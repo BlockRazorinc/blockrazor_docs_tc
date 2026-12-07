@@ -23,7 +23,7 @@ metaLinks:
 
 {% stepper %}
 {% step %}
-前往[http://blockrazor.io/rpc/?chain=bsc](http://127.0.0.1:4186/rpc/?chain=bsc)
+前往[https://blockrazor.io/rpc/bsc/](https://blockrazor.io/rpc/bsc/)
 {% endstep %}
 
 {% step %}

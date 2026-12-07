@@ -26,13 +26,13 @@ metaLinks:
 
 #### Sniper
 
-Sniper Bot 監聽新代幣部署、新流動性池創建、開盤交易或其他預設事件，並在信號出現後立即構建及提交交易。
+[Sniper Bot](https://blockrazor.io/trading-bots/sniping/) 監聽新代幣部署、新流動性池創建、開盤交易或其他預設事件，並在信號出現後立即構建及提交交易。
 
 其主要目標是更早發現交易機會，爭取進入目標區塊或 Slot，並獲得更有利的排序位置。
 
 #### Copy Trading
 
-Copy Trading Bot 監聽指定 Leader 錢包的買入、賣出或持倉變化，再按照預設金額、比例及策略規則構建 Follower 交易。
+[Copy Trading Bot](https://blockrazor.io/trading-bots/copy-trading/) 監聽指定 Leader 錢包的買入、賣出或持倉變化，再按照預設金額、比例及策略規則構建 Follower 交易。
 
 其主要目標是縮短 Leader 與 Follower 的上鏈時間差，減少兩者之間的成交價格偏差。
 
