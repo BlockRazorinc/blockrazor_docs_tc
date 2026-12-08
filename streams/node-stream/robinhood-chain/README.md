@@ -102,7 +102,7 @@ BlockRazor 使用同一個測試客戶端，同時連接 Robinhood Chain 官方 
 4. 後收到區塊的 Feed 延遲為兩個接收時間戳之差。
 5. 彙總 P50、P90、P95、P99、最大值和樣本數量。
 
-在 2026 年 10 月 2 日發布的 Node-required 測試中，測試客戶端部署在 AWS Ohio 的 `use2-az1`、`use2-az2` 和 `use2-az3`，BlockRazor [Node-required Sequencer Feed(Ultra)](sequencer-feed-ultra.md) 的胜率为 100%。
+在 2026 年 10 月 2 日發布的 Node-required 測試中，測試客戶端部署在 AWS Ohio 的 `use2-az1`、`use2-az2` 和 `use2-az3`，BlockRazor [Node-required Sequencer Feed(Ultra)](/broken/pages/wbJNpVlJHQn592UKpgux) 的胜率为 100%。
 
 你可以在 GitHub 上利用工具復現測試：
 
