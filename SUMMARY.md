@@ -1,6 +1,6 @@
 # Table of contents
 
-## Get Started
+## <i class="fa-user-unlock">:user-unlock:</i> Get Started
 
 * [全球低延遲區塊鏈基礎設施](README.md "總覽")
 * [BlockRazor 支持的區塊鏈網絡｜開發文檔](get-started/supported-chains.md "支持的鏈")
@@ -14,7 +14,7 @@
   * [量化交易區塊鏈基礎設施](get-started/use-cases/algorithmic-trading.md "量化交易系統")
   * [個人交易者配置 BlockRazor RPC](get-started/use-cases/individual-trader.md "個人交易者")
 
-## Streams
+## <i class="fa-square-down">:square-down:</i> Streams
 
 * [區塊鏈實時數據 Streams 概覽](streams/overview.md "總覽")
 * [BSC 和 Ethereum Public Mempool](streams/public-mempool/README.md "Public Mempool")
@@ -53,7 +53,7 @@
     * [BSC GetGasPriceStream](streams/network-fee-stream/bsc/getgaspricestream.md "GetGasPriceStream")
     * [BSC GetAllGasPriceStream](streams/network-fee-stream/bsc/getallgaspricestream.md "GetAllGasPriceStream")
 
-## Transaction Submission
+## <i class="fa-square-up">:square-up:</i> Transaction Submission
 
 * [區塊鏈交易提交模式概覽](transaction-submission/overview.md "總覽")
 * [BSC 和 Ethereum RPC 服務](transaction-submission/rpc/README.md "RPC")
@@ -125,11 +125,11 @@
     * [Elysium eth\_sendRawTransaction API](transaction-submission/transaction-sending/elysium/eth_sendrawtransaction.md "eth_sendRawTransaction")
 * [Gas Sponsor 接入概覽](transaction-submission/gas-sponsor.md "Gas Sponsor")
 
-## 核心技術
+## <i class="fa-dev">:dev:</i> 核心技術
 
 * [Blockchain Edge Fabric](he-xin-ji-shu/blockchain-edge-fabric.md)
 
-## 声明
+## <i class="fa-file-lines">:file-lines:</i> 声明
 
 * [隱私聲明](sheng-ming/yin-si-sheng-ming.md)
 * [用戶協議](sheng-ming/yong-hu-xie-yi.md)

@@ -31,13 +31,15 @@ NewBlocks 基於 [BEF](../../../he-xin-ji-shu/blockchain-edge-fabric.md) 分發�
 
 ### Benchmark
 
-在接收新區塊的延遲測試中，我們分別在 Dublin、Frankfurt、Tokyo 和 Virginia 四個區域，對 BlockRazor 與普通 Node 進行了對比。評估方式基於雙方對同一區塊的接收時間差，統計在可比樣本中由哪一方更早收到新區塊。
+在接收新區塊的延遲測試中，我們分別在 Dublin、Frankfurt、Tokyo 和 Virginia 四個區域，對 BlockRazor 與普通 Node 進行了為期 **1 小時**的並行對比測試。測試窗口為 **2026-12-10 03:24:07–04:24:07 UTC**，測試區塊數為 **7,997**。
 
-<table><thead><tr><th width="124.60546875">Region</th><th width="193.2421875">BlockRazor Lead Rate</th><th>Avg Lead</th><th>P50 Lead</th><th>P90 Lead</th></tr></thead><tbody><tr><td>Dublin</td><td><strong>100.0%</strong></td><td>60.4 ms</td><td>50.5 ms</td><td>90.7 ms</td></tr><tr><td>Frankfurt</td><td><strong>100.0%</strong></td><td>61.5 ms</td><td>54.7 ms</td><td>92.3 ms</td></tr><tr><td>Tokyo</td><td><strong>100.0%</strong></td><td>239.1 ms</td><td>145.7 ms</td><td>622.9 ms</td></tr><tr><td>Virginia</td><td><strong>99.5%</strong></td><td>69.0 ms</td><td>58.3 ms</td><td>121.6 ms</td></tr></tbody></table>
+評估方式基於雙方對同一區塊的接收時間差，統計在可比樣本中哪一方更早收到新區塊。下表的領先時間表示普通 Node 接收時間減去 BlockRazor 接收時間；數值為正，代表 BlockRazor 更早收到區塊。
 
-從結果來看，BlockRazor 在四個區域均表現出穩定領先。Frankfurt、Tokyo 和 Dublin 三個區域中，BlockRazor 的領先率均達到 100%；Virginia 區域的領先率也達到 99.5%。從領先幅度看，BlockRazor 在不同區域的平均領先時間約為 60.4 ms、61.5 ms、239.1 ms 和 69.0 ms；在 P90 維度下，領先幅度分別達到 90.7 ms、92.3 ms、622.9 ms 和 121.6 ms。
+<table><thead><tr><th width="123.322021484375">Region</th><th width="174.579833984375">BlockRazor Lead Rate</th><th>Avg Lead</th><th>P50 Lead</th><th>P90 Lead</th></tr></thead><tbody><tr><td>Dublin</td><td><strong>100.00%</strong></td><td>45.1 ms</td><td>44.6 ms</td><td>62.1 ms</td></tr><tr><td>Frankfurt</td><td><strong>100.00%</strong></td><td>37.5 ms</td><td>33.6 ms</td><td>54.1 ms</td></tr><tr><td>Tokyo</td><td><strong>100.00%</strong></td><td>37.6 ms</td><td>32.2 ms</td><td>57.0 ms</td></tr><tr><td>Virginia</td><td><strong>100.00%</strong></td><td>57.6 ms</td><td>52.5 ms</td><td>77.5 ms</td></tr></tbody></table>
 
-這表明在新區塊到達這一關鍵鏈路上，BlockRazor 能夠更穩定地搶先於普通 Node 接收到區塊數據。
+在本次測試的可比樣本中，BlockRazor 在四個區域的領先率均達到 **100.00%**，平均領先時間介於 **37.5–57.6 ms**。其中，Virginia 的平均領先時間最高，為 **57.6 ms**；Dublin 為 **45.1 ms**，Frankfurt 和 Tokyo 則分別為 **37.5 ms** 和 **37.6 ms**。四個區域的 P50 領先時間介於 **32.2–52.5 ms**，P90 領先時間介於 **54.1–77.5 ms**。
+
+測試期間，四個區域均未出現單邊数据缺失、斷線或採集隊列丟失，區塊高度保持連續，原始時間戳與統計結果已完成交叉核驗。結果顯示，在本次測試窗口與部署條件下，BlockRazor 在四個區域均早於普通 Node 接收到新區塊資料。
 
 ### 價格
 
