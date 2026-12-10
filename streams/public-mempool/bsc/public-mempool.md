@@ -37,13 +37,15 @@ Public Mempool 是 BlockRazor 基于 [BEF](../../../he-xin-ji-shu/blockchain-edg
 
 ### Benchmark
 
-在接收交易的延遲測試中，我們分別在 Dublin、Frankfurt、Tokyo 和 Virginia 四個區域，對 BlockRazor 與普通 Node 進行了對比。評估方式基於雙方對同一筆交易的首次接收時間差，統計在可比樣本中由哪一方更早收到交易。
+在交易接收延遲測試中，我們分別在 Dublin、Frankfurt、Tokyo 和 Virginia 四個區域，對 BlockRazor 與普通節點進行了對比。每個區域的測試時長均為 1 小時，測試時間為 **12 月 10 日 06:55:28–07:55:28（UTC）**。
 
-<table><thead><tr><th width="120.29296875">Region</th><th width="192.1015625">BlockRazor Lead Rate</th><th>Avg Lead</th><th>P50 Lead</th><th>P90 Lead</th></tr></thead><tbody><tr><td>Dublin</td><td><strong>99.7%</strong></td><td>43.7 ms</td><td>28.8 ms</td><td>89.7 ms</td></tr><tr><td>Frankfurt</td><td><strong>99.5%</strong></td><td>29.0 ms</td><td>21.5 ms</td><td>48.1 ms</td></tr><tr><td>Tokyo</td><td><strong>99.8%</strong></td><td>136.4 ms</td><td>119.5 ms</td><td>218.7 ms</td></tr><tr><td>Virginia</td><td><strong>99.8%</strong></td><td>55.1 ms</td><td>40.5 ms</td><td>107.4 ms</td></tr></tbody></table>
+評估基於雙方均接收到的交集交易樣本，比較同一筆交易的首次接收時間。BlockRazor 領先率表示其先於普通節點接收到交易的樣本比例。
 
-從結果來看，BlockRazor 在四個區域均保持了明顯領先。4 個區域的交易接收領先率均超過 99%。從領先幅度看，BlockRazor 在不同區域的平均領先時間約為 43.7ms、29.0ms、136.4ms 和 55.1ms；在 P90 維度下，領先幅度分別達到 89.7ms、48.1ms、218.7ms 和 107.4ms。
+<table><thead><tr><th width="110.65625">區域</th><th width="95.8046875">交集交易數</th><th width="146.69921875">BlockRazor 領先率</th><th>平均領先時間</th><th>P50 領先時間</th><th width="121.52734375">P90 領先時間</th></tr></thead><tbody><tr><td>Dublin</td><td>528,167</td><td><strong>98.63%</strong></td><td>16.63 ms</td><td>14.77 ms</td><td>40.84 ms</td></tr><tr><td>Frankfurt</td><td>504,727</td><td><strong>99.04%</strong></td><td>14.92 ms</td><td>12.59 ms</td><td>39.17 ms</td></tr><tr><td>Tokyo</td><td>485,295</td><td><strong>97.86%</strong></td><td>22.96 ms</td><td>14.77 ms</td><td>71.14 ms</td></tr><tr><td>Virginia</td><td>528,289</td><td><strong>99.10%</strong></td><td>23.44 ms</td><td>18.38 ms</td><td>57.31 ms</td></tr></tbody></table>
 
-以上結果表明，BlockRazor 在交易傳播鏈路上展現出穩定的優先接收能力，能夠在絕大多數可比樣本中早於普通 Node 捕獲交易。
+本次測試中，BlockRazor 在四個區域的交易接收領先率為 **97.86%–99.10%**，平均領先時間為 **14.92–23.44 ms**。在 P90 維度下，領先時間為 **39.17–71.14 ms**。
+
+結果表明，在本次 1 小時測試的交集交易樣本中，BlockRazor 在四個區域均展現出交易接收優勢，能夠在絕大多數可比樣本中先於普通節點接收到交易。
 
 ### 價格
 
