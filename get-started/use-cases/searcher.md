@@ -123,8 +123,6 @@ Robinhood Chain 本地節點連續同步
 Robinhood Chain Transaction Sending
 ```
 
-當毫秒級差異對你的生產策略具有實際價值時，可以評估我們的 [Node-required Sequencer Feed Ultra](https://docs.blockrazor.io/tc/streams/node-stream/robinhood-chain/sequencer-feed-ultra)。Ultra 不改變 Node-required 的連續交付語義，只優化傳輸路徑。
-
 #### Robinhood Chain 場景二：不運行節點的套利信號獲取
 
 如果你的套利策略只需要盡快獲取最新區塊信號，且不依賴完整連續狀態，可以接入我們的 [Direct Sequencer Feed](https://docs.blockrazor.io/tc/streams/node-stream/robinhood-chain/direct-sequencer-feed)。
@@ -139,7 +137,7 @@ Direct Sequencer Feed Standard / Ultra
 Robinhood Chain Transaction Sending
 ```
 
-我們的 Direct Feed 在擁堵或客戶端處理不及時時可能跳過中間區塊，因此不適合要求完整區塊歷史或連續本地狀態的 Backrun 和套利策略。對延遲更敏感時，可以評估 [Direct Sequencer Feed Ultra](https://docs.blockrazor.io/tc/streams/node-stream/robinhood-chain/direct-sequencer-feed-ultra)，並另外配置可靠的狀態與模擬來源。
+我們的 Direct Feed 在擁堵或客戶端處理不及時時可能跳過中間區塊，因此不適合要求完整區塊歷史或連續本地狀態的 Backrun 和套利策略。
 
 #### Robinhood Chain 交易提交
 
