@@ -1,6 +1,7 @@
 ---
 description: 瞭解 BlockRazor Elysium eth_sendRawTransaction API 的介紹、價格、請求參數、請求示例和返回示例
 tagTitle: Elysium eth_sendRawTransaction API
+hidden: true
 ---
 
 # Elysium eth\_sendRawTransaction API
