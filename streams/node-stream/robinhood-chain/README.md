@@ -1,6 +1,6 @@
 ---
 description: >-
-  比較 Robinhood Chain 的 Node-required、Direct、Standard 與 Ultra Sequencer
+  比較 Robinhood Chain 的 Node-required、Direct Sequencer
   Feed，了解適用場景、數據連續性、性能測試和接入方式。
 metaLinks:
   canonical: ./
@@ -19,23 +19,20 @@ Robinhood Chain 官方主網 Sequencer Feed 地址為：
 wss://feed.mainnet.chain.robinhood.com
 ```
 
-BlockRazor 提供與官方接入方式兼容的低延遲 Sequencer Feed 服務，包括需要本地節點的 Node-required Feed，以及無需運行節點的 Direct Feed。每種接入方式均提供 Standard 和 Ultra 兩個版本。
+BlockRazor 提供與官方接入方式兼容的低延遲 Sequencer Feed 服務，包括需要本地節點的 Node-required Feed，以及無需運行節點的 Direct Feed。
 
 > **快速選擇**
 >
 > * 需要連續接收所有區塊並維護完整節點狀態：選擇 **Node-required Sequencer Feed**。
 > * 不運行節點，只需要盡快獲取最新區塊：選擇 **Direct Sequencer Feed**。
-> * 希望進一步降低傳輸延遲：選擇對應的 **Ultra** 版本。
 > * 不確定如何選擇：先查看下面的四種方案對比。
 
 ### 選擇適合你的 Robinhood Chain Sequencer Feed
 
-| 方案                     | 是否需要節點 | 數據交付方式                      | 適合場景                            | 接入指南                 |
-| ---------------------- | ------ | --------------------------- | ------------------------------- | -------------------- |
-| Node-required Standard | 是      | 按區塊高度連續交付，不跳過區塊             | 節點同步、Backrunning、訂單流和量化交易       | 查看 Standard 接入指南     |
-| Node-required Ultra    | 是      | 連續交付，通過 Ultra 路徑進一步優化延遲     | 高競爭套利、訂單流和高級量化策略                | 查看 Ultra 接入指南        |
-| Direct Standard        | 否      | 優先交付最新區塊；網絡擁堵時可能跳過中間區塊      | Sniping、Copy Trading 和實時信號監測    | 查看 Direct 接入指南       |
-| Direct Ultra           | 否      | 優先交付最新區塊，通過 Ultra 路徑進一步優化延遲 | 對時延高度敏感的 Sniping 和 Copy Trading | 查看 Direct Ultra 接入指南 |
+| 方案                     | 是否需要節點 | 數據交付方式                 | 適合場景                         | 接入指南             |
+| ---------------------- | ------ | ---------------------- | ---------------------------- | ---------------- |
+| Node-required Standard | 是      | 按區塊高度連續交付，不跳過區塊        | 節點同步、Backrunning、訂單流和量化交易    | 查看 Standard 接入指南 |
+| Direct Standard        | 否      | 優先交付最新區塊；網絡擁堵時可能跳過中間區塊 | Sniping、Copy Trading 和實時信號監測 | 查看 Direct 接入指南   |
 
 ### Node-required 與 Direct Sequencer Feed 有什麼區別？
 
@@ -67,21 +64,6 @@ Direct Sequencer Feed 允許客戶端直接通過 WebSocket 接收最新區塊�
 
 Direct Feed 優先交付最新區塊。在網絡擁堵期間，中間區塊可能被跳過，因此不適合要求完整、連續區塊歷史的任務。
 
-### Standard 與 Ultra 有什麼區別？
-
-Standard 版本適合希望改善 Feed 連接速度和穩定性，同時控制基礎設施成本的團隊。
-
-Ultra 版本構建於 Standard 版本之上，通過 BlockRazor 的 Blockchain Edge Fabric 和優化傳輸路徑，進一步降低 Sequencer Feed 數據的交付延遲。
-
-Ultra 更適合以下場景：
-
-* 競爭以毫秒或微秒計算
-* 策略必須盡早獲得最新鏈上狀態
-* 交易構建和提交窗口非常短
-* Standard 版本的性能仍不足以滿足生產需求
-
-Ultra 不會改變 Node-required 或 Direct 的數據交付語義。選擇 Ultra 前，仍應先確定業務需要連續區塊還是只需要最新區塊。
-
 ### BlockRazor Sequencer Feed 如何降低延遲？
 
 BlockRazor 通過區域接入點、優化網絡路由和底層傳輸基礎設施，將 Robinhood Chain Sequencer Feed 數據交付給節點或客戶端。
@@ -102,8 +84,6 @@ BlockRazor 使用同一個測試客戶端，同時連接 Robinhood Chain 官方 
 4. 後收到區塊的 Feed 延遲為兩個接收時間戳之差。
 5. 彙總 P50、P90、P95、P99、最大值和樣本數量。
 
-在 2026 年 10 月 2 日發布的 Node-required 測試中，測試客戶端部署在 AWS Ohio 的 `use2-az1`、`use2-az2` 和 `use2-az3`，BlockRazor [Node-required Sequencer Feed(Ultra)](/broken/pages/wbJNpVlJHQn592UKpgux) 的胜率为 100%。
-
 你可以在 GitHub 上利用工具復現測試：
 
 [BlockRazor Robinhood Feed Benchmark Tool](https://github.com/BlockRazorinc/robinhood-feed-speed)
@@ -116,19 +96,11 @@ BlockRazor 使用同一個測試客戶端，同時連接 Robinhood Chain 官方 
 
 接入 Node-required Sequencer Feed
 
-如果你的策略對延遲極度敏感，可以進一步比較 Ultra：
-
-接入 Node-required Sequencer Feed Ultra
-
 #### 如果你不運行節點
 
 使用 Direct Feed 直接接收最新區塊：
 
 接入 Direct Sequencer Feed
-
-對於延遲競爭更激烈的場景：
-
-接入 Direct Sequencer Feed Ultra
 
 你也可以查看 [Robinhood Chain 產品與性能概覽](https://blockrazor.io/products/robinhood/)，比較 Sequencer Feed 與 Transaction Sending 服務。
 
@@ -149,10 +121,6 @@ Robinhood Chain Sequencer Feed 是由排序器通過 WebSocket 推送的實時�
 #### Direct Feed 為什麼可能跳過區塊？
 
 Direct Feed 優先讓客戶端獲得最新區塊。如果客戶端處理速度不足或網絡發生擁堵，服務可能跳過部分中間區塊並繼續交付最新數據。因此，Direct Feed 更適合實時信號，而不是完整歷史同步。
-
-#### Standard 和 Ultra 應該如何選擇？
-
-如果你需要穩定、低延遲的生產級 Feed，可以先選擇 Standard。對於高競爭套利、Sniping 或其他對每一毫秒都敏感的策略，可以根據部署區域和實際 A/B 測試結果評估 Ultra。
 
 #### Benchmark 中的 0 ms 是否表示沒有延遲？
 
