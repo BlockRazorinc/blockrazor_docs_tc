@@ -108,7 +108,7 @@ Orderflow Auction 與後續 Builder 提交
 如果你的 Backrun 或套利策略需要連續區塊、完整本地狀態或本地執行結果，我們建議選擇 [Node-required Sequencer Feed](https://docs.blockrazor.io/tc/streams/node-stream/robinhood-chain/sequencer-feed)。
 
 ```
-Node-required Sequencer Feed Standard / Ultra
+Node-required Sequencer Feed
       ↓
 Robinhood Chain 本地節點連續同步
       ↓
