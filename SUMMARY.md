@@ -45,7 +45,6 @@
     * [Ethereum CL/EL 客戶端同步接入指南](streams/node-stream/ethereum/cl-el-client-sync.md "CL/EL 客戶端同步")
   * [Robinhood Chain Sequencer Feed 接入指南](streams/node-stream/robinhood-chain/README.md "Robinhood Chain")
     * [Robinhood Chain Node-required Sequencer Feed 接入指南](streams/node-stream/robinhood-chain/sequencer-feed.md "Node-required Sequencer Feed")
-    * [Robinhood Chain Direct Sequencer Feed 接入指南](streams/node-stream/robinhood-chain/direct-sequencer-feed.md "Direct Sequencer Feed")
 * [Network Fee Stream](streams/network-fee-stream/README.md)
   * [Solana Network Fee Stream](streams/network-fee-stream/solana/README.md "Solana")
     * [Solana Get TransactionFee](streams/network-fee-stream/solana/get-transactionfee.md "Get TransactionFee")

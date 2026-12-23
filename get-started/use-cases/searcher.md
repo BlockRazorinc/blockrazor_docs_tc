@@ -25,7 +25,7 @@ Searcher 的 Alpha 策略負責發現機會、計算收益和控制風險；我�
 
 ### 我們為 Searcher 提供的多鏈能力
 
-<table><thead><tr><th width="170.359375">區塊鏈</th><th>信號與狀態能力</th><th>交易提交能力</th></tr></thead><tbody><tr><td>BSC</td><td>Public Mempool、Private Mempool、NewBlocks、Full Node Synchronization、Network Fee Stream</td><td>RPC、Orderflow Auction、Block Builder、Broadcast Tx</td></tr><tr><td>Robinhood Chain</td><td>Node-required Sequencer Feed、Direct Sequencer Feed，均提供 Standard 和 Ultra</td><td><code>eth_sendRawTransaction</code>、<code>eth_sendBatch</code></td></tr><tr><td>Ethereum</td><td>Public Mempool、NewBlocks、CL/EL Client Sync</td><td>RPC、Transaction Sending</td></tr><tr><td>Solana</td><td>Shred Stream、Geyser Stream、Network Fee Stream</td><td>Transaction Sending</td></tr><tr><td>Base</td><td>Block Stream</td><td>RPC、Transaction Sending</td></tr></tbody></table>
+<table><thead><tr><th width="170.359375">區塊鏈</th><th>信號與狀態能力</th><th>交易提交能力</th></tr></thead><tbody><tr><td>BSC</td><td>Public Mempool、Private Mempool、NewBlocks、Full Node Synchronization、Network Fee Stream</td><td>RPC、Orderflow Auction、Block Builder、Broadcast Tx</td></tr><tr><td>Robinhood Chain</td><td>Node-required Sequencer Feed</td><td><code>eth_sendRawTransaction</code>、<code>eth_sendBatch</code></td></tr><tr><td>Ethereum</td><td>Public Mempool、NewBlocks、CL/EL Client Sync</td><td>RPC、Transaction Sending</td></tr><tr><td>Solana</td><td>Shred Stream、Geyser Stream、Network Fee Stream</td><td>Transaction Sending</td></tr><tr><td>Base</td><td>Block Stream</td><td>RPC、Transaction Sending</td></tr></tbody></table>
 
 ### 鏈上場景示例：BSC
 
@@ -101,13 +101,9 @@ Orderflow Auction 與後續 Builder 提交
 
 ### 鏈上場景示例：Robinhood Chain
 
-在 Robinhood Chain，我們通過 Sequencer Feed 為 Backrun 和套利 Searcher 提供區塊信號。這條鏈不使用 BSC 式 Public Mempool；我們提供 Node-required 和 Direct 兩種接入方式，兩者均有 Standard 和 Ultra 版本。
+在 Robinhood Chain，我們通過 Sequencer Feed 為 Backrun 和套利 Searcher 提供區塊信號。
 
-#### 先選擇 Node-required 還是 Direct
-
-<table><thead><tr><th>模式</th><th width="112.6015625">是否需要節點</th><th width="199.05078125">數據行為</th><th>我們推薦的 Searcher 用法</th></tr></thead><tbody><tr><td>Node-required Standard</td><td>是</td><td>按區塊高度連續交付，不跳塊</td><td>節點同步、Backrun、訂單流分析和套利</td></tr><tr><td>Node-required Ultra</td><td>是</td><td>保持連續交付語義，進一步優化延遲</td><td>高競爭 Backrun、Arbitrage 和高頻策略</td></tr><tr><td>Direct Standard</td><td>否</td><td>優先最新區塊，擁堵時可能跳過中間區塊</td><td>不依賴完整本地狀態的套利信號獲取</td></tr><tr><td>Direct Ultra</td><td>否</td><td>通過 Ultra 路徑優先交付最新區塊</td><td>對延遲更敏感的套利信號獲取</td></tr></tbody></table>
-
-#### Robinhood Chain 場景一：依賴完整本地狀態的 Backrun 或 Arbitrage
+#### 依賴完整本地狀態的 Backrun 或 Arbitrage
 
 如果你的 Backrun 或套利策略需要連續區塊、完整本地狀態或本地執行結果，我們建議選擇 [Node-required Sequencer Feed](https://docs.blockrazor.io/tc/streams/node-stream/robinhood-chain/sequencer-feed)。
 
@@ -122,22 +118,6 @@ Robinhood Chain 本地節點連續同步
       ↓
 Robinhood Chain Transaction Sending
 ```
-
-#### Robinhood Chain 場景二：不運行節點的套利信號獲取
-
-如果你的套利策略只需要盡快獲取最新區塊信號，且不依賴完整連續狀態，可以接入我們的 [Direct Sequencer Feed](https://docs.blockrazor.io/tc/streams/node-stream/robinhood-chain/direct-sequencer-feed)。
-
-```
-Direct Sequencer Feed Standard / Ultra
-      ↓
-客戶端解析最新區塊和交易信號
-      ↓
-策略判斷與交易構建
-      ↓
-Robinhood Chain Transaction Sending
-```
-
-我們的 Direct Feed 在擁堵或客戶端處理不及時時可能跳過中間區塊，因此不適合要求完整區塊歷史或連續本地狀態的 Backrun 和套利策略。
 
 #### Robinhood Chain 交易提交
 
@@ -158,7 +138,7 @@ Robinhood Chain Transaction Sending
 
 #### Robinhood Chain
 
-* Node-required Sequencer Feed Ultra：在已公開的 AWS Ohio 多可用區測試中，BlockRazor Ultra Feed 比官方 Feed 更早交付匹配區塊。[查看完整 Benchmark](https://docs.blockrazor.io/tc/streams/node-stream/robinhood-chain/sequencer-feed-ultra#benchmark)
+* Node-required Sequencer Feed：在已公開的 AWS Ohio 多可用區測試中，BlockRazor Sequencer Feed 比官方 Feed 更早交付匹配區塊。[查看完整 Benchmark](https://docs.blockrazor.io/tc/streams/node-stream/robinhood-chain/sequencer-feed-ultra#benchmark)
 * Transaction Sending：在已公開的多區域同 Nonce 成對交易測試中，BlockRazor 區域 Endpoint 的交易獲得了更高的包含比例。[查看完整 Benchmark](https://docs.blockrazor.io/tc/transaction-submission/transaction-sending/robinhood-chain#benchmark)
 
 ### 更多支持鏈能力
@@ -186,14 +166,6 @@ Robinhood Chain Transaction Sending
 我們仍然使用“信號 → 狀態 → 計算 → 提交”框架幫助 Searcher 選型，但每條鏈需要使用自己的 API、數據字段和 Benchmark。
 
 ### FAQ
-
-<details>
-
-<summary><strong>Robinhood Chain Node-required 和 Direct Feed 如何選擇？</strong></summary>
-
-如果你的 Backrun 或套利策略需要連續區塊、完整本地狀態或本地執行結果，我們建議選擇 Node-required。沒有節點、只需要最新套利信號時可以選擇 Direct，但 Direct 在擁堵時可能跳過中間區塊。
-
-</details>
 
 <details>
 
