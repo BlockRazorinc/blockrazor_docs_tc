@@ -21,25 +21,7 @@ BlockRazor 提供與官方接入方式兼容的低延遲 Sequencer Feed 服務�
 
 ### BlockRazor Sequencer Feed 如何降低延遲？
 
-BlockRazor 通過區域接入點、優化網絡路由和底層傳輸基礎設施，將 Robinhood Chain Sequencer Feed 數據交付給節點或客戶端。
-
-對於 Node-required Feed，節點只需要在啟動配置中使用對應的 BlockRazor Feed URL。
-
-### 性能測試與測試方法
-
-BlockRazor 使用同一個測試客戶端，同時連接 Robinhood Chain 官方 Feed 與 BlockRazor Feed，並比較同一區塊的到達時間。
-
-測試規則如下：
-
-1. 在相同區域和測試環境中建立兩條 WebSocket 連接。
-2. 按區塊匹配兩個 Feed 收到的數據。
-3. 先收到區塊的 Feed 記為 `0 ms` 相對延遲。
-4. 後收到區塊的 Feed 延遲為兩個接收時間戳之差。
-5. 彙總 P50、P90、P95、P99、最大值和樣本數量。
-
-你可以在 GitHub 上利用工具復現測試：
-
-[BlockRazor Robinhood Feed Benchmark Tool](https://github.com/BlockRazorinc/robinhood-feed-speed)
+BlockRazor 通過區域接入點、優化網絡路由和底層傳輸基礎設施，將 Robinhood Chain Sequencer Feed 數據交付給節點或客戶端。详见 [Benchmark](https://docs.blockrazor.io/tc/streams/node-stream/robinhood-chain/sequencer-feed#benchmark)。
 
 ### 常見問題
 
